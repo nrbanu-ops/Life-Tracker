@@ -19,9 +19,6 @@ import {
   type JournalFilter,
 } from '../lib/journal'
 import { ENERGY_EMOJI, MOOD_EMOJI } from '../lib/mood'
-import { geminiReady, useAiSettings } from '../lib/assistant'
-import { hasRecentReview } from '../lib/review'
-import { WeeklyReview } from '../components/WeeklyReview'
 import { useTodayKey } from '../lib/useTodayKey'
 
 /** Days added each time, both in the feed and in the gallery. */
@@ -32,7 +29,6 @@ export function JournalPage() {
   const entries = useLiveQuery(() => db.journal.toArray())
   const habits = useLiveQuery(() => db.habits.orderBy('order').toArray(), [], [])
   const moods = useLiveQuery(() => db.moods.toArray(), [], [])
-  const ai = useAiSettings()
   // Only this many days are built at a time: a long journal with photos must not be put on
   // screen all at once.
   const [days, setDays] = useState(PAGE)
@@ -61,10 +57,6 @@ export function JournalPage() {
       <PageHeader title="Günlük" />
 
       <JournalComposer date={today} />
-
-      {geminiReady(ai) && entries && (
-        <WeeklyReview today={today} variant="journal" hasRecent={hasRecentReview(entries, today)} />
-      )}
 
       {(entries?.length ?? 0) > 0 && (
         <input

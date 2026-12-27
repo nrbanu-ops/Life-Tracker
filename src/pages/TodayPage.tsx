@@ -23,7 +23,6 @@ import { QuitSheet } from '../components/QuitSheet'
 import { TodayMilestones } from '../components/TodayMilestones'
 import { TodayTasks } from '../components/TodayTasks'
 import { WeightCard } from '../components/WeightCard'
-import { SundayReviewNudge } from '../components/WeeklyReview'
 import { YearReviewCard } from '../components/YearReviewCard'
 import { db } from '../db/db'
 import type { HabitLog } from '../db/types'
@@ -251,7 +250,6 @@ export function TodayPage() {
           <FreezeCard today={today} />
           <BackupReminder />
           <MonthReviewCard today={today} variant="today" />
-          <SundayReviewNudge today={today} />
           <YearReviewCard today={today} />
         </div>
 
