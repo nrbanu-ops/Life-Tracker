@@ -239,7 +239,7 @@ function ResetSection() {
       </p>
       <p className="mt-1 text-sm text-muted">
         <b>Kalır:</b> projeler ve adımları, günlük yazıların ve fotoğrafların, ruh hali, görevler,
-        kütüphane, haftalık planlar ve ayarların. Habit'e yazdığın notlar da kalır, "Silinmiş habit" olarak görünürler.
+        kütüphane ve ayarların. Habit'e yazdığın notlar da kalır, "Silinmiş habit" olarak görünürler.
       </p>
       {!open ? (
         <button type="button" onClick={() => setOpen(true)} className="mt-3 rounded-xl border border-p1 px-4 py-2 text-sm font-medium text-p1">

@@ -3,6 +3,13 @@
 Yeniden eskiye. Her madde bir ya da birkaç commit; ayrıntı için `git log`.
 Geri dönüş noktaları git etiketi olarak durur (ör. `kayit-2026-10-31`).
 
+## 2026-12-27
+
+### Unutulan günleri sonradan işaretle 📅
+- Bugün'de halkanın altında **son 7 gün** var: güne dokun, o günün habit'lerini işaretle.
+- Habit'e dokununca açılan takvimde de geçmiş günlere dokunup işaretleyebilirsin.
+- Bugün'den **Bu haftayı planla** kısmı kaldırıldı (eski planların yedekte duruyor).
+
 ## 2026-11-23
 
 ### Bugün'de kartlar arası eşit boşluk 📏

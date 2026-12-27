@@ -27,6 +27,8 @@ export function BottomSheet({ open, title, onClose, action, children }: Props) {
       // Esc goes through onClose too, so `open` stays the single source of truth.
       // (Listening to the async close event instead could close a sheet reopened right after.)
       onCancel={(e) => {
+        // React passes a nested sheet's cancel up to this one; only the top sheet should close.
+        if (e.target !== e.currentTarget) return
         e.preventDefault()
         onClose()
       }}

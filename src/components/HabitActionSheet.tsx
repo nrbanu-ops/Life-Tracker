@@ -1,3 +1,5 @@
+import { format } from 'date-fns'
+import { tr } from 'date-fns/locale'
 import { useState, type ReactNode } from 'react'
 import { useLiveQuery } from 'dexie-react-hooks'
 import { useNavigate } from 'react-router'
@@ -6,7 +8,7 @@ import { setHabitNote } from '../db/journal'
 import { freezeDay, monthLogs } from '../db/freeze'
 import { setLog, type LogEntry } from '../db/logs'
 import { formatAmount, incrementOf } from '../lib/amount'
-import { todayKey } from '../lib/date'
+import { fromDateKey, todayKey } from '../lib/date'
 import { freezesLeft } from '../lib/freeze'
 import { isLongGoal } from '../lib/frequency'
 import { isCompleted, withAmount, type TodayItem } from '../lib/today'
@@ -20,8 +22,10 @@ type Props = {
 
 /** Everything beyond a single tap: exact amount, minimum, skip, clear. */
 export function HabitActionSheet({ item, date, onClose }: Props) {
+  // A past day is named, so it is clear which day is being marked.
+  const day = date === todayKey() ? '' : ` · ${format(fromDateKey(date), 'd MMMM', { locale: tr })}`
   return (
-    <BottomSheet open={item !== undefined} title={item?.habit.title ?? ''} onClose={onClose}>
+    <BottomSheet open={item !== undefined} title={item ? item.habit.title + day : ''} onClose={onClose}>
       {item && <Actions key={item.habit.id} item={item} date={date} onClose={onClose} />}
     </BottomSheet>
   )

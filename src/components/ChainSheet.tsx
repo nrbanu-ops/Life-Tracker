@@ -7,6 +7,8 @@ import { chainColors } from '../lib/chainUi'
 import { fromDateKey, toDateKey, weekdayOf } from '../lib/date'
 import { WEEKDAY_SHORT } from '../lib/frequency'
 import { successRate, type DayState } from '../lib/stats'
+import { buildToday } from '../lib/today'
+import { HabitActionSheet } from './HabitActionSheet'
 import { HabitChain } from './HabitChain'
 import { Segmented } from './Segmented'
 
@@ -127,6 +129,9 @@ const MARK: Partial<Record<DayState, string>> = {
 function MonthChain({ habit, logs, today, month, ...stepper }: PeriodProps & { month: string }) {
   const end = toDateKey(endOfMonth(fromDateKey(month)))
   const days = chainDays(habit, logs, month, end, today)
+  const [openDay, setOpenDay] = useState<string>()
+  // Nothing comes back for a day the habit was not planned on (or for an archived habit).
+  const itemOn = (day: string) => (day <= today ? buildToday([habit], logs, day)[0] : undefined)
   const bar = 'absolute top-1/2 h-[3px] w-1/2 -translate-y-1/2 bg-(--chain)'
 
   return (
@@ -149,7 +154,14 @@ function MonthChain({ habit, logs, today, month, ...stepper }: PeriodProps & { m
           const mark =
             day.state === 'open' && key === today ? 'border-2 border-dashed border-(--chain) bg-surface' : MARK[day.state]
           return (
-            <span key={key} className="relative flex h-10 items-center justify-center text-xs tabular-nums">
+            <button
+              key={key}
+              type="button"
+              disabled={!itemOn(key)}
+              onClick={() => setOpenDay(key)}
+              aria-label={`${format(fromDateKey(key), 'd MMMM', { locale: tr })}: işaretle ya da düzelt`}
+              className="relative flex h-10 items-center justify-center text-xs tabular-nums"
+            >
               {day.left && <span className={`${bar} left-0`} />}
               {day.right && <span className={`${bar} right-0`} />}
               <span
@@ -161,10 +173,18 @@ function MonthChain({ habit, logs, today, month, ...stepper }: PeriodProps & { m
               >
                 {Number(key.slice(8))}
               </span>
-            </span>
+            </button>
           )
         })}
       </div>
+      {!habit.archived && (
+        <p className="mt-2 text-xs text-muted">Unuttuğun bir güne dokun, sonradan işaretle.</p>
+      )}
+      <HabitActionSheet
+        item={openDay ? itemOn(openDay) : undefined}
+        date={openDay ?? today}
+        onClose={() => setOpenDay(undefined)}
+      />
     </div>
   )
 }

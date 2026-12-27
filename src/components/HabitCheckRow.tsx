@@ -41,7 +41,7 @@ export function HabitCheckRow({ item, projectColor, onTap, onMore, chain }: Prop
   // When and after what: the two things that decide whether it actually gets done.
   const timing = [habit.when && DAY_PART_LABEL[habit.when], habit.cue].filter(Boolean).join(', ')
   if (timing && status === undefined) details.push(timing)
-  if (status === 'skipped') details.push('Bugün atlandı')
+  if (status === 'skipped') details.push('Atlandı')
   if (status === 'frozen') details.push('Seri koruması ❄️')
   if (status === 'minimum') details.push(`Minimum: ${habit.minimumVersion ?? 'yapıldı'}`)
   if (habit.kind !== 'check' && habit.target && !isExcused(status)) {

@@ -16,13 +16,13 @@ import { HardDayCard } from '../components/HardDayCard'
 import type { MiniChainData } from '../components/HabitChain'
 import { HabitCheckRow } from '../components/HabitCheckRow'
 import { PageHeader } from '../components/PageHeader'
+import { PastDays } from '../components/PastDays'
 import { ProgressRing } from '../components/ProgressRing'
 import { QuitCard } from '../components/QuitCard'
 import { QuitSheet } from '../components/QuitSheet'
 import { TodayMilestones } from '../components/TodayMilestones'
 import { TodayTasks } from '../components/TodayTasks'
 import { WeightCard } from '../components/WeightCard'
-import { WeekPlanCard } from '../components/WeekPlanCard'
 import { SundayReviewNudge } from '../components/WeeklyReview'
 import { YearReviewCard } from '../components/YearReviewCard'
 import { db } from '../db/db'
@@ -114,6 +114,8 @@ export function TodayPage() {
   const hasActiveHabits = habits.some((h) => !h.archived)
   const quitHabits = habits.filter((h) => !h.archived && h.kind === 'quit')
 
+  const pastDays = <PastDays today={today} habits={habits} logs={allLogs} projectColor={projectColor} />
+
   return (
     <>
       <PageHeader title="Bugün" subtitle={subtitle} />
@@ -152,6 +154,8 @@ export function TodayPage() {
                 </div>
               </section>
             )}
+
+            {pastDays}
 
             {hard && <HardDayCard today={today} />}
 
@@ -224,6 +228,9 @@ export function TodayPage() {
           </>
         )}
 
+        {/* Nothing planned today does not mean nothing was forgotten yesterday. */}
+        {items.length === 0 && pastDays}
+
         {/* Right under the habits: what else there is to do today is the next thing to see. */}
         <TodayTasks
           today={today}
@@ -242,14 +249,11 @@ export function TodayPage() {
         <div className="contents [&>*:not(:first-child):not(dialog)]:hidden">
           <HabitEndCard today={today} />
           <FreezeCard today={today} />
-          <WeekPlanCard today={today} variant="prompt" />
           <BackupReminder />
           <MonthReviewCard today={today} variant="today" />
           <SundayReviewNudge today={today} />
           <YearReviewCard today={today} />
         </div>
-
-        <WeekPlanCard today={today} variant="plan" />
 
         <WeightCard today={today} />
 

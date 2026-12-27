@@ -1,16 +1,14 @@
 import { format } from 'date-fns'
 import { tr } from 'date-fns/locale'
 import { useState } from 'react'
-import { setLog } from '../db/logs'
 import { setTaskDone } from '../db/tasks'
 import type { Habit, HabitLog, Project, Task } from '../db/types'
 import { countedOn } from '../lib/calendar'
 import { fromDateKey } from '../lib/date'
 import { compareTasks } from '../lib/tasks'
-import { buildToday, dayProgress, tapResult } from '../lib/today'
+import { buildToday, dayProgress } from '../lib/today'
+import { DayHabits } from './DayHabits'
 import { DayJournal } from './DayJournal'
-import { HabitActionSheet } from './HabitActionSheet'
-import { HabitCheckRow } from './HabitCheckRow'
 import { TaskRow } from './TaskRow'
 import { TaskSheet, type TaskEditing } from './TaskSheet'
 
@@ -26,7 +24,6 @@ type Props = {
 
 /** One day in the calendar: its habits (markable up to today) and its tasks. */
 export function DayDetail({ date, today, habits, logs, tasks, projects }: Props) {
-  const [actionHabitId, setActionHabitId] = useState<string>()
   const [editing, setEditing] = useState<TaskEditing>(null)
 
   const items = buildToday(habits, logs, date)
@@ -51,17 +48,7 @@ export function DayDetail({ date, today, habits, logs, tasks, projects }: Props)
         ) : items.length === 0 ? (
           <p className="text-sm text-muted">Bu gün için planlı habit yoktu.</p>
         ) : (
-          <ul className="divide-y divide-border overflow-hidden rounded-2xl border border-border bg-surface">
-            {items.map((item) => (
-              <HabitCheckRow
-                key={item.habit.id}
-                item={item}
-                projectColor={item.habit.projectId ? projectColor.get(item.habit.projectId) : undefined}
-                onTap={() => setLog(item.habit.id, date, tapResult(item.habit, item))}
-                onMore={() => setActionHabitId(item.habit.id)}
-              />
-            ))}
-          </ul>
+          <DayHabits key={date} date={date} items={items} projectColor={projectColor} />
         )}
       </div>
 
@@ -97,11 +84,6 @@ export function DayDetail({ date, today, habits, logs, tasks, projects }: Props)
 
       <DayJournal date={date} canWrite={!isFuture} />
 
-      <HabitActionSheet
-        item={items.find((item) => item.habit.id === actionHabitId)}
-        date={date}
-        onClose={() => setActionHabitId(undefined)}
-      />
       <TaskSheet
         editing={editing}
         tasks={tasks}
